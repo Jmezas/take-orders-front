@@ -1,0 +1,62 @@
+<section class="mb-8 rounded-xl overflow-hidden relative h-[250px] md:h-[320px] bg-gradient-to-r from-red-600 to-yellow-500 shadow-lg mt-4">
+  <div class="absolute inset-0 flex items-center px-10 md:px-20 text-white">
+    <div class="max-w-lg z-10">
+      <span class="bg-red-700 text-xs font-bold px-2 py-1 rounded mb-2 inline-block shadow-sm">18% dscto.</span>
+      <h1 class="text-4xl md:text-6xl font-black mb-2 drop-shadow-md leading-tight">PROMO<br>Navideña</h1>
+      <button class="mt-4 bg-[#FF4D00] text-white px-6 py-2 rounded-full font-bold hover:scale-105 transition-transform shadow-lg border-2 border-white">
+        Cómpralo ahora
+      </button>
+    </div>
+    <div class="absolute right-10 top-10 w-64 h-64 bg-white/20 rounded-full blur-3xl"></div>
+  </div>
+</section>
+
+<div class="flex items-center justify-between mb-6">
+  <h2 class="text-2xl font-bold text-gray-800 flex items-center gap-2">
+    Promociones para ti
+    <span class="text-xs font-medium bg-green-100 text-green-800 px-2 py-1 rounded-full">{{ products().length }} Productos</span>
+  </h2>
+  <a href="#" class="text-[#FF4D00] font-medium hover:underline text-sm">Ver más ></a>
+</div>
+
+<div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-4">
+  @for (product of products(); track product.id) {
+    <div class="bg-white rounded-xl border border-gray-100 p-4 shadow-sm hover:shadow-md transition-shadow flex flex-col h-full relative group">
+
+      <span class="absolute top-3 left-3 bg-green-600 text-white text-[10px] font-bold px-2 py-1 rounded z-10 shadow-sm">Promoción</span>
+
+      <div class="flex-1 flex flex-col items-center mb-4">
+        <img [src]="product.imageUrl" class="h-36 object-contain mb-4 mix-blend-multiply transition-transform group-hover:scale-105" alt="prod">
+        <p class="text-xs text-gray-500 w-full mb-1">{{ product.brand }}</p>
+        <h3 class="text-sm font-medium text-gray-900 leading-snug w-full line-clamp-2 min-h-[40px]">{{ product.name }}</h3>
+      </div>
+
+      <div class="mt-auto">
+         <div class="mb-3">
+           <p class="text-xs text-gray-400 line-through">S/ {{ (product.basePrice * 1.1) | number:'1.2-2' }}</p>
+           <p class="text-lg font-bold text-[#FF4D00]">S/ {{ product.basePrice | number:'1.2-2' }} <span class="text-xs font-normal text-gray-500">x un</span></p>
+
+           @if(product.tiers.length > 0) {
+             <p class="text-[10px] text-green-700 bg-green-50 px-1.5 py-1 rounded mt-1 inline-block border border-green-100 font-medium">
+               Lleva {{ product.tiers[0].minQuantity }}+ a S/ {{ product.tiers[0].unitPrice | number:'1.2-2' }}
+             </p>
+           }
+         </div>
+
+         <div class="flex items-center justify-between gap-2 h-10">
+           @if (getQty(product.id) === 0) {
+             <button (click)="cart.addToCart(product, 1)" class="w-full h-full bg-[#FF4D00] text-white rounded-lg font-bold text-sm hover:bg-orange-700 transition flex items-center justify-center gap-2 shadow-sm">
+               Agregar <span class="text-xl leading-none font-light">+</span>
+             </button>
+           } @else {
+             <div class="flex items-center justify-between w-full h-full border border-gray-300 rounded-lg bg-white overflow-hidden">
+               <button (click)="cart.addToCart(product, -1)" class="w-10 h-full flex items-center justify-center text-gray-600 hover:bg-gray-100 transition-colors text-lg">-</button>
+               <span class="font-bold text-sm text-gray-900">{{ getQty(product.id) }}</span>
+               <button (click)="cart.addToCart(product, 1)" class="w-10 h-full flex items-center justify-center text-[#FF4D00] hover:bg-orange-50 transition-colors text-lg font-bold">+</button>
+             </div>
+           }
+         </div>
+      </div>
+    </div>
+  }
+</div>

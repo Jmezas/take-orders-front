@@ -1,0 +1,184 @@
+<div class="max-w-4xl mx-auto py-8">
+  <a routerLink="/" class="inline-flex items-center text-[#FF4D00] font-medium mb-6 hover:underline transition-all">
+    <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+    Volver al catálogo
+  </a>
+
+  <div class="grid md:grid-cols-3 gap-8">
+
+    <div class="md:col-span-2 space-y-8">
+
+      <!-- Progress -->
+      <div class="flex items-center gap-4 mb-6">
+        <div class="relative w-12 h-12 flex items-center justify-center">
+          <svg class="w-full h-full -rotate-90" viewBox="0 0 36 36">
+             <path class="text-gray-200" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-width="3" />
+             <path class="text-[#0047BA]" [attr.stroke-dasharray]="currentStep() * 50 + ', 100'" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-width="3" />
+          </svg>
+          <span class="absolute text-xs font-bold text-gray-700">{{ currentStep() }} de 2</span>
+        </div>
+        <h1 class="text-3xl font-bold text-gray-900">{{ currentStep() === 1 ? 'Despacho' : 'Pago' }}</h1>
+      </div>
+
+      <!-- PASO 1: DESPACHO -->
+      @if (currentStep() === 1) {
+        <section class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm">
+          <h3 class="font-bold text-lg mb-4 text-gray-800">Dirección de entrega</h3>
+          <p class="text-xs text-gray-500 mb-4">Si la dirección es incorrecta, actualízala en tu perfil.</p>
+
+          <div class="flex items-start gap-3 p-4 border border-[#FF4D00] bg-orange-50 rounded-lg">
+            <div class="w-5 h-5 rounded-full border-[6px] border-[#FF4D00] bg-white mt-0.5 shrink-0"></div>
+            <p class="text-gray-800 font-medium text-sm">{{ deliveryAddress() }}</p>
+          </div>
+        </section>
+
+        <section class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm">
+          <h3 class="font-bold text-lg mb-4 text-gray-800">Fecha de entrega</h3>
+          <p class="text-sm text-gray-600 mb-4">Elige la fecha de entrega de tu pedido.</p>
+
+          <div class="space-y-3">
+            <div (click)="selectDate('2025-12-06')"
+                 [class]="deliveryDate() === '2025-12-06' ? 'border-[#FF4D00] bg-orange-50' : 'border-gray-200 hover:bg-gray-50'"
+                 class="flex items-center gap-3 p-4 border rounded-lg cursor-pointer transition-colors">
+              <div [class]="deliveryDate() === '2025-12-06' ? 'border-[6px] border-[#FF4D00] bg-white' : 'border border-gray-400'"
+                   class="w-5 h-5 rounded-full shrink-0"></div>
+              <span [class]="deliveryDate() === '2025-12-06' ? 'text-gray-800' : 'text-gray-600'" class="font-medium">Sábado, 06 de diciembre</span>
+            </div>
+            <div (click)="selectDate('2025-12-08')"
+                 [class]="deliveryDate() === '2025-12-08' ? 'border-[#FF4D00] bg-orange-50' : 'border-gray-200 hover:bg-gray-50'"
+                 class="flex items-center gap-3 p-4 border rounded-lg cursor-pointer transition-colors">
+              <div [class]="deliveryDate() === '2025-12-08' ? 'border-[6px] border-[#FF4D00] bg-white' : 'border border-gray-400'"
+                   class="w-5 h-5 rounded-full shrink-0"></div>
+              <span [class]="deliveryDate() === '2025-12-08' ? 'text-gray-800' : 'text-gray-600'" class="font-medium">Lunes, 08 de diciembre</span>
+            </div>
+            <div (click)="selectDate('2025-12-10')"
+                 [class]="deliveryDate() === '2025-12-10' ? 'border-[#FF4D00] bg-orange-50' : 'border-gray-200 hover:bg-gray-50'"
+                 class="flex items-center gap-3 p-4 border rounded-lg cursor-pointer transition-colors">
+              <div [class]="deliveryDate() === '2025-12-10' ? 'border-[6px] border-[#FF4D00] bg-white' : 'border border-gray-400'"
+                   class="w-5 h-5 rounded-full shrink-0"></div>
+              <span [class]="deliveryDate() === '2025-12-10' ? 'text-gray-800' : 'text-gray-600'" class="font-medium">Miércoles, 10 de diciembre</span>
+            </div>
+          </div>
+        </section>
+      }
+
+      <!-- PASO 2: PAGO -->
+      @if (currentStep() === 2) {
+        <section class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm">
+          <h3 class="font-bold text-lg mb-4 text-gray-800">Método de pago</h3>
+          <p class="text-sm text-gray-600 mb-4">El pago se realizará al momento de la entrega.</p>
+
+          <div class="space-y-3">
+            <div (click)="selectPaymentMethod('tarjeta')"
+                 [class]="paymentMethod() === 'tarjeta' ? 'border-[#FF4D00] bg-orange-50' : 'border-gray-200 hover:bg-gray-50'"
+                 class="flex items-center gap-3 p-4 border rounded-lg cursor-pointer transition-colors">
+              <div [class]="paymentMethod() === 'tarjeta' ? 'border-[6px] border-[#FF4D00] bg-white' : 'border border-gray-400'"
+                   class="w-5 h-5 rounded-full shrink-0"></div>
+              <div class="flex-1">
+                <span [class]="paymentMethod() === 'tarjeta' ? 'text-gray-800' : 'text-gray-600'" class="font-medium block">Tarjeta (Visa/Mastercard)</span>
+                <span class="text-xs text-gray-500">Pago con tarjeta en el momento de entrega</span>
+              </div>
+            </div>
+
+            <div (click)="selectPaymentMethod('transferencia')"
+                 [class]="paymentMethod() === 'transferencia' ? 'border-[#FF4D00] bg-orange-50' : 'border-gray-200 hover:bg-gray-50'"
+                 class="flex items-center gap-3 p-4 border rounded-lg cursor-pointer transition-colors">
+              <div [class]="paymentMethod() === 'transferencia' ? 'border-[6px] border-[#FF4D00] bg-white' : 'border border-gray-400'"
+                   class="w-5 h-5 rounded-full shrink-0"></div>
+              <div class="flex-1">
+                <span [class]="paymentMethod() === 'transferencia' ? 'text-gray-800' : 'text-gray-600'" class="font-medium block">Transferencia Bancaria</span>
+                <span class="text-xs text-gray-500">Realiza tu pago por transferencia</span>
+              </div>
+            </div>
+
+            <div (click)="selectPaymentMethod('efectivo')"
+                 [class]="paymentMethod() === 'efectivo' ? 'border-[#FF4D00] bg-orange-50' : 'border-gray-200 hover:bg-gray-50'"
+                 class="flex items-center gap-3 p-4 border rounded-lg cursor-pointer transition-colors">
+              <div [class]="paymentMethod() === 'efectivo' ? 'border-[6px] border-[#FF4D00] bg-white' : 'border border-gray-400'"
+                   class="w-5 h-5 rounded-full shrink-0"></div>
+              <div class="flex-1">
+                <span [class]="paymentMethod() === 'efectivo' ? 'text-gray-800' : 'text-gray-600'" class="font-medium block">Efectivo (Contraentrega)</span>
+                <span class="text-xs text-gray-500">Paga en efectivo al recibir tu pedido</span>
+              </div>
+            </div>
+          </div>
+
+          @if (paymentMethod() === 'efectivo') {
+            <div class="mt-4 p-4 bg-blue-50 border border-blue-200 rounded-lg">
+              <label class="block text-sm font-medium text-gray-700 mb-2">¿Con cuánto va a pagar?</label>
+              <input [(ngModel)]="cashAmount" type="number" min="0" step="0.01"
+                     placeholder="Ej: 500.00"
+                     class="bg-white border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-[#FF4D00] focus:border-[#FF4D00] block w-full p-2.5">
+
+              @if (calculateChange() > 0) {
+                <p class="text-sm text-green-700 font-medium mt-2">Su vuelto será: S/ {{ calculateChange() | number:'1.2-2' }}</p>
+              }
+              @if (cashAmount() > 0 && calculateChange() < 0) {
+                <p class="text-sm text-red-600 font-medium mt-2">El monto es insuficiente</p>
+              }
+            </div>
+          }
+        </section>
+      }
+    </div>
+
+    <!-- SIDEBAR: Resumen y Acciones -->
+    <div class="space-y-6">
+      <div class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm sticky top-24">
+        <h3 class="font-bold text-lg mb-4 text-gray-800">Resumen del pedido</h3>
+
+        <div class="space-y-3 mb-4 max-h-60 overflow-y-auto">
+          @for (item of cart.items(); track item.product.id) {
+            <div class="flex gap-2 text-sm">
+              <img [src]="item.product.imageUrl" class="w-12 h-12 object-contain bg-gray-50 rounded">
+              <div class="flex-1 min-w-0">
+                <p class="font-medium text-gray-800 text-xs truncate">{{ item.product.name }}</p>
+                <p class="text-xs text-gray-500">{{ item.quantity }} x S/ {{ item.currentPrice | number:'1.2-2' }}</p>
+              </div>
+            </div>
+          }
+        </div>
+
+        <div class="border-t pt-4 space-y-2">
+          <div class="flex justify-between text-sm">
+            <span class="text-gray-600">Subtotal</span>
+            <span class="font-medium">S/ {{ cart.subtotal() | number:'1.2-2' }}</span>
+          </div>
+
+          @if (cart.savings() > 0) {
+            <div class="flex justify-between text-sm text-green-600 font-bold">
+              <span>Ahorras</span>
+              <span>S/ {{ cart.savings() | number:'1.2-2' }}</span>
+            </div>
+          }
+
+          <div class="flex justify-between text-lg font-bold text-gray-900 pt-2 border-t">
+            <span>Total</span>
+            <span>S/ {{ cart.subtotal() | number:'1.2-2' }}</span>
+          </div>
+        </div>
+
+        <div class="mt-6 space-y-3">
+          @if (currentStep() === 1) {
+            <button (click)="nextStep()" class="w-full bg-[#FF4D00] text-white py-4 rounded-lg font-bold text-lg hover:bg-orange-700 shadow-lg hover:shadow-orange-200 transition-all transform hover:-translate-y-0.5">
+              Continuar a Pago
+            </button>
+          }
+
+          @if (currentStep() === 2) {
+            <button (click)="prevStep()" class="w-full border-2 border-gray-300 text-gray-700 py-3 rounded-lg font-bold hover:bg-gray-50 transition-all">
+              Volver
+            </button>
+            <button (click)="finishOrder()" class="w-full bg-[#FF4D00] text-white py-4 rounded-lg font-bold text-lg hover:bg-orange-700 shadow-lg hover:shadow-orange-200 transition-all transform hover:-translate-y-0.5">
+              Finalizar Pedido
+            </button>
+          }
+        </div>
+
+        <p class="text-xs text-center text-gray-400 mt-4">
+          Al finalizar aceptas nuestros términos y condiciones.
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
